@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharma Dental Clinic | Premium Dental Care</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                Sharma Dental
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="contact.html" class="btn btn-outline">Register</a>
+                <a href="contact.html" class="btn btn-login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    #1 Dental Clinic in Mumbai
+                </div>
+                <h1>Expert Dental Care for a <span>Perfect Smile</span></h1>
+                <p>Experience world-class dentistry with advanced technology and gentle care. Book your appointment today and let us transform your smile.</p>
+                <div class="hero-buttons">
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i>
+                        Book Appointment
+                    </a>
+                    <a href="tel:+919876543210" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i>
+                        Emergency Call
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-bg"></div>
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&h=400&fit=crop&crop=face" alt="Dr. Priya Sharma" class="hero-doctor">
+                    <div class="floating-card">
+                        <div class="floating-icon blue">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="floating-text">
+                            <h4>15,000+</h4>
+                            <p>Happy Patients</p>
+                        </div>
+                    </div>
+                    <div class="floating-card">
+                        <div class="floating-icon orange">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="floating-text">
+                            <h4>15+ Years</h4>
+                            <p>Experience</p>
+                        </div>
+                    </div>
+                    <div class="floating-card">
+                        <div class="floating-icon green">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="floating-text">
+                            <h4>4.9/5 Rating</h4>
+                            <p>Google Reviews</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section class="appointment-section">
+        <div class="appointment-card">
+            <div class="appointment-header">
+                <h2>Book Appointment Now</h2>
+                <div class="appointment-tabs">
+                    <button class="tab-btn active" data-service="general">
+                        <i class="fas fa-tooth"></i> General
+                    </button>
+                    <button class="tab-btn" data-service="pediatric">
+                        <i class="fas fa-baby"></i> Pediatric
+                    </button>
+                    <button class="tab-btn" data-service="cosmetic">
+                        <i class="fas fa-magic"></i> Cosmetic
+                    </button>
+                    <button class="tab-btn" data-service="orthodontics">
+                        <i class="fas fa-teeth"></i> Orthodontics
+                    </button>
+                </div>
+            </div>
+            <form class="appointment-form" id="appointment-form">
+                <div class="form-group">
+                    <label>
+                        <span class="icon blue"><i class="fas fa-map-marker-alt"></i></span>
+                        Location
+                    </label>
+                    <input type="text" class="form-input" value="Andheri West, Mumbai" readonly>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <span class="icon orange"><i class="fas fa-calendar"></i></span>
+                        Appointment Date
+                    </label>
+                    <input type="date" class="form-input" id="appointment-date" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <span class="icon green"><i class="fas fa-clock"></i></span>
+                        Time Slot
+                    </label>
+                    <select class="form-input" id="time-slot" required>
+                        <option value="">Select Time</option>
+                        <option value="morning">Morning (9AM - 12PM)</option>
+                        <option value="afternoon">Afternoon (12PM - 4PM)</option>
+                        <option value="evening">Evening (4PM - 8PM)</option>
+                    </select>
+                </div>
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="section-header">
+            <h2>Our Specialized Services</h2>
+            <p>Comprehensive dental care solutions tailored to your needs</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon blue">
+                    <i class="fas fa-teeth"></i>
+                </div>
+                <h3>Teeth Cleaning</h3>
+                <p>Professional deep-cleaning and scaling to maintain pristine oral health.</p>
+                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon orange">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                </div>
+                <h3>Teeth Whitening</h3>
+                <p>Achieve a brilliant, radiant smile with our advanced whitening treatments.</p>
+                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon green">
+                    <i class="fas fa-teeth-open"></i>
+                </div>
+                <h3>Braces & Aligners</h3>
+                <p>Modern orthodontic solutions to perfect your smile alignment.</p>
+                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon purple">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <h3>Dental Implants</h3>
+                <p>Permanent, natural-looking replacements for missing teeth.</p>
+                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon pink">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+                <h3>Root Canal</h3>
+                <p>Gentle and effective treatments to preserve your natural teeth.</p>
+                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon teal">
+                    <i class="fas fa-child"></i>
+                </div>
+                <h3>Pediatric Care</h3>
+                <p>Compassionate dental experiences for our youngest patients.</p>
+                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-card">
+            <div class="stat-item">
+                <div class="stat-number">15K+</div>
+                <div class="stat-label">Happy Patients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Awards Won</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Emergency Care</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <h2>Patient Experiences</h2>
+            <p>What our patients say about us</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The most professional dental experience I've ever had. Dr. Priya's attention to detail is unmatched. My smile has never looked better!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RM</div>
+                    <div class="author-info">
+                        <h4>Rahul Mehta</h4>
+                        <p>Teeth Whitening</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Finally, a dentist my children aren't afraid of! The staff is incredibly warm and patient. Highly recommend for families."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AG</div>
+                    <div class="author-info">
+                        <h4>Anjali Gupta</h4>
+                        <p>Pediatric Care</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Incredible results with my dental implants. The procedure was painless and the results look completely natural. Thank you!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">VS</div>
+                    <div class="author-info">
+                        <h4>Vikram Singh</h4>
+                        <p>Dental Implants</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-card">
+            <h2>Ready for Your Dream Smile?</h2>
+            <p>Book your appointment today and get 20% off on your first visit. Limited time offer!</p>
+            <a href="contact.html" class="btn">
+                <i class="fas fa-calendar-check"></i>
+                Book Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Sharma Dental Clinic</h3>
+                <p>Your trusted partner in dental health. Providing premium dental care with advanced technology and compassionate service since 2011.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Teeth Cleaning</a></li>
+                    <li><a href="services.html">Teeth Whitening</a></li>
+                    <li><a href="services.html">Braces & Aligners</a></li>
+                    <li><a href="services.html">Dental Implants</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Andheri West, Mumbai</a></li>
+                    <li><a href="tel:+919876543210"><i class="fas fa-phone"></i> +91-98765-43210</a></li>
+                    <li><a href="mailto:contact@sharmadental.com"><i class="fas fa-envelope"></i> contact@sharmadental.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Sharma Dental Clinic. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
