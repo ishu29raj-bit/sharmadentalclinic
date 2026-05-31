@@ -1,5 +1,114 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Appointment Form Handling
+    // ==================== SCROLL ANIMATIONS ====================
+    const animateElements = document.querySelectorAll('.animate-on-scroll, .animate-fade-up, .animate-fade-left, .animate-fade-right, .animate-scale');
+    
+    const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+                scrollObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    animateElements.forEach(el => scrollObserver.observe(el));
+
+    // ==================== BOOKING BUTTON SCROLL ====================
+    const bookButtons = document.querySelectorAll('.book-appointment-btn');
+    const appointmentSection = document.getElementById('appointment');
+    
+    bookButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (appointmentSection) {
+                appointmentSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                // Add focus effect to the first input after scroll
+                setTimeout(() => {
+                    const firstInput = appointmentSection.querySelector('input, select');
+                    if (firstInput) firstInput.focus();
+                }, 800);
+            }
+        });
+    });
+
+    // ==================== DARK MODE TOGGLE ====================
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    // Create overlay element
+    const modeOverlay = document.createElement('div');
+    modeOverlay.className = 'mode-switch-overlay';
+    body.appendChild(modeOverlay);
+    
+    // Check for saved theme preference or default to light
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    if (savedTheme === 'dark') {
+        body.classList.add('dark-mode');
+    }
+    
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            // Add transition class
+            body.classList.add('mode-switching');
+            modeOverlay.classList.remove('active');
+            void modeOverlay.offsetWidth;
+            modeOverlay.classList.add('active');
+            
+            // Toggle dark mode
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            // Remove transition class after animation
+            setTimeout(() => {
+                body.classList.remove('mode-switching');
+            }, 500);
+        });
+    }
+
+    // ==================== MOBILE NAVIGATION ====================
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    
+    const openMobileNav = () => {
+        if (mobileNav) mobileNav.classList.add('active');
+        if (mobileToggle) mobileToggle.classList.add('active');
+        if (mobileNavOverlay) {
+            mobileNavOverlay.style.display = 'block';
+            setTimeout(() => mobileNavOverlay.classList.add('active'), 10);
+        }
+        document.body.style.overflow = 'hidden';
+    };
+    
+    const closeMobileNav = () => {
+        if (mobileNav) mobileNav.classList.remove('active');
+        if (mobileToggle) mobileToggle.classList.remove('active');
+        if (mobileNavOverlay) {
+            mobileNavOverlay.classList.remove('active');
+            setTimeout(() => mobileNavOverlay.style.display = 'none', 300);
+        }
+        document.body.style.overflow = '';
+    };
+    
+    if (mobileToggle) mobileToggle.addEventListener('click', () => {
+        if (mobileNav && mobileNav.classList.contains('active')) {
+            closeMobileNav();
+        } else {
+            openMobileNav();
+        }
+    });
+    if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
+    if (mobileNavOverlay) mobileNavOverlay.addEventListener('click', closeMobileNav);
+
+    // ==================== APPOINTMENT FORM ====================
     const appointmentForm = document.getElementById('appointment-form');
     const successMessage = document.getElementById('success-message');
 
@@ -21,41 +130,31 @@ document.addEventListener('DOMContentLoaded', () => {
         appointmentForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            // Get form data
             const formData = new FormData(appointmentForm);
             console.log('Form Submitted Successfully:');
             for (let [key, value] of formData.entries()) {
                 console.log(`${key}: ${value}`);
             }
 
-            // Hide the form
             appointmentForm.style.display = 'none';
-
-            // Show the success message
             successMessage.style.display = 'block';
-
-            // Scroll to the message
             successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
     }
 
-    // Appointment Tabs Functionality
+    // ==================== APPOINTMENT TABS ====================
     const tabBtns = document.querySelectorAll('.tab-btn');
     
     tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            // Remove active class from all buttons
             tabBtns.forEach(b => b.classList.remove('active'));
-            // Add active class to clicked button
             btn.classList.add('active');
-            
-            // Get service type
             const serviceType = btn.dataset.service;
             console.log('Selected service:', serviceType);
         });
     });
 
-    // Smooth Scroll for Navigation Links
+    // ==================== SMOOTH SCROLL ====================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -69,20 +168,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Navbar Scroll Effect
-    const navbar = document.querySelector('.navbar');
+    // ==================== NAVBAR SCROLL EFFECT ====================
+    const navbar = document.querySelector('.navbar-luxury');
     
     if (navbar) {
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            if (window.scrollY > 30) {
+                navbar.classList.add('scrolled');
             } else {
-                navbar.style.boxShadow = '0 1px 3px rgba(0,0,0,0.08)';
+                navbar.classList.remove('scrolled');
             }
         });
     }
 
-    // Service Card Hover Animation
+    // ==================== SERVICE CARD HOVER ====================
     const serviceCards = document.querySelectorAll('.service-card');
     
     serviceCards.forEach(card => {
@@ -101,14 +200,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Floating Cards Animation
+    // ==================== FLOATING CARDS ANIMATION ====================
     const floatingCards = document.querySelectorAll('.floating-card');
     
     floatingCards.forEach((card, index) => {
         card.style.animationDelay = `${index * 0.5}s`;
     });
 
-    // Stats Counter Animation
+    // ==================== STATS COUNTER ANIMATION ====================
     const statNumbers = document.querySelectorAll('.stat-number');
     
     const animateCounter = (element) => {
@@ -117,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const hasK = text.includes('K');
         const hasSlash = text.includes('/');
         
-        if (hasSlash) return; // Skip "24/7"
+        if (hasSlash) return;
         
         let targetNum;
         if (hasK) {
@@ -146,12 +245,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, stepTime);
     };
 
-    // Intersection Observer for Stats Animation
-    const observerOptions = {
-        threshold: 0.5,
-        rootMargin: '0px'
-    };
-
     const statsObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -159,14 +252,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 statsObserver.unobserve(entry.target);
             }
         });
-    }, observerOptions);
+    }, { threshold: 0.5 });
 
     const statsSection = document.querySelector('.stats-section');
     if (statsSection) {
         statsObserver.observe(statsSection);
     }
 
-    // Form Input Focus Effects
+    // ==================== FORM INPUT FOCUS EFFECTS ====================
     const formInputs = document.querySelectorAll('.form-input, .form-group-full input, .form-group-full select, .form-group-full textarea');
     
     formInputs.forEach(input => {
@@ -178,39 +271,4 @@ document.addEventListener('DOMContentLoaded', () => {
             input.parentElement.classList.remove('focused');
         });
     });
-
-    // Mobile Navigation Toggle (if needed)
-    const createMobileNav = () => {
-        const navContainer = document.querySelector('.nav-container');
-        const navLinks = document.querySelector('.nav-links');
-        
-        if (window.innerWidth <= 768 && navLinks) {
-            if (!document.querySelector('.mobile-toggle')) {
-                const toggle = document.createElement('button');
-                toggle.className = 'mobile-toggle';
-                toggle.innerHTML = '<i class="fas fa-bars"></i>';
-                toggle.style.cssText = `
-                    display: none;
-                    background: none;
-                    border: none;
-                    font-size: 1.5rem;
-                    color: var(--text-dark);
-                    cursor: pointer;
-                `;
-                
-                if (window.innerWidth <= 768) {
-                    toggle.style.display = 'block';
-                }
-                
-                navContainer.appendChild(toggle);
-                
-                toggle.addEventListener('click', () => {
-                    navLinks.classList.toggle('mobile-open');
-                });
-            }
-        }
-    };
-
-    createMobileNav();
-    window.addEventListener('resize', createMobileNav);
 });

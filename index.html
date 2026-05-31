@@ -8,32 +8,75 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
             <a href="index.html" class="logo">
                 <div class="logo-icon">
                     <i class="fas fa-tooth"></i>
                 </div>
                 Sharma Dental
             </a>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+            <button class="mobile-nav-close" id="mobileNavClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="about.html"><i class="fas fa-user"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+        <div class="mobile-nav-actions">
+            <a href="contact.html" class="btn btn-outline">Register</a>
+            <a href="contact.html" class="btn btn-primary">Login</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar-luxury" id="navbar">
+        <div class="nav-container-luxury">
+            <a href="index.html" class="logo-luxury">
+                <div class="logo-icon-luxury">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C8 2 5 5 5 8c0 2 1 4 2 6l5 8 5-8c1-2 2-4 2-6 0-3-3-6-7-6z"/>
+                        <path d="M9 8c0-1.5 1.5-3 3-3s3 1.5 3 3"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Sharma <span class="logo-accent">Dental</span></span>
+            </a>
+            <ul class="nav-links-luxury">
+                <li><a href="index.html" class="nav-link-active">Home</a></li>
                 <li><a href="services.html">Services</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
-            <div class="nav-actions">
-                <a href="contact.html" class="btn btn-outline">Register</a>
-                <a href="contact.html" class="btn btn-login">Login</a>
+            <div class="nav-actions-luxury">
+                <button class="theme-toggle-luxury" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="toggle-track-luxury">
+                        <span class="toggle-thumb-luxury">
+                            <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                            <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </span>
+                    </span>
+                </button>
+                <a href="contact.html" class="nav-btn-luxury nav-btn-outline">Register</a>
+                <a href="contact.html" class="nav-btn-luxury nav-btn-fill">Login</a>
             </div>
+            <button class="mobile-toggle-luxury" id="mobileToggle">
+                <span></span><span></span><span></span>
+            </button>
         </div>
+        <div class="nav-glow-line"></div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-container">
-            <div class="hero-content">
+            <div class="hero-content animate-fade-right">
                 <div class="hero-badge">
                     <i class="fas fa-star"></i>
                     #1 Dental Clinic in Mumbai
@@ -41,7 +84,7 @@
                 <h1>Expert Dental Care for a <span>Perfect Smile</span></h1>
                 <p>Experience world-class dentistry with advanced technology and gentle care. Book your appointment today and let us transform your smile.</p>
                 <div class="hero-buttons">
-                    <a href="contact.html" class="btn btn-primary">
+                    <a href="#appointment" class="btn btn-primary book-appointment-btn">
                         <i class="fas fa-calendar-check"></i>
                         Book Appointment
                     </a>
@@ -51,11 +94,37 @@
                     </a>
                 </div>
             </div>
-            <div class="hero-image">
-                <div class="hero-image-wrapper">
-                    <div class="hero-image-bg"></div>
-                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&h=400&fit=crop&crop=face" alt="Dr. Priya Sharma" class="hero-doctor">
-                    <div class="floating-card">
+            <div class="hero-image animate-fade-left">
+                <div class="hero-3d-wrapper">
+                    <!-- 3D Layered Card Effect -->
+                    <div class="hero-3d-layer hero-3d-layer-1"></div>
+                    <div class="hero-3d-layer hero-3d-layer-2"></div>
+                    <div class="hero-3d-layer hero-3d-layer-3"></div>
+                    
+                    <!-- Main Image Card -->
+                    <div class="hero-main-card">
+                        <img src="doctor.image.jpg" alt="Dr. Priya Sharma" class="hero-doctor-img">
+                        <div class="hero-card-overlay">
+                            <div class="card-badge">
+                                <i class="fas fa-award"></i>
+                                <span>Best Dental Clinic 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative Elements -->
+                    <div class="hero-decor hero-decor-1">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="hero-decor hero-decor-2">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="hero-decor hero-decor-3">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    
+                    <!-- Floating Stats Cards -->
+                    <div class="floating-card floating-card-1">
                         <div class="floating-icon blue">
                             <i class="fas fa-calendar-check"></i>
                         </div>
@@ -64,7 +133,7 @@
                             <p>Happy Patients</p>
                         </div>
                     </div>
-                    <div class="floating-card">
+                    <div class="floating-card floating-card-2">
                         <div class="floating-icon orange">
                             <i class="fas fa-award"></i>
                         </div>
@@ -73,7 +142,7 @@
                             <p>Experience</p>
                         </div>
                     </div>
-                    <div class="floating-card">
+                    <div class="floating-card floating-card-3">
                         <div class="floating-icon green">
                             <i class="fas fa-star"></i>
                         </div>
@@ -88,8 +157,8 @@
     </section>
 
     <!-- Appointment Booking Section -->
-    <section class="appointment-section">
-        <div class="appointment-card">
+    <section class="appointment-section" id="appointment">
+        <div class="appointment-card animate-on-scroll">
             <div class="appointment-header">
                 <h2>Book Appointment Now</h2>
                 <div class="appointment-tabs">
@@ -142,66 +211,104 @@
     </section>
 
     <!-- Services Section -->
-    <section class="services-section">
-        <div class="section-header">
+    <section class="services-section-luxury">
+        <div class="services-bg-orb services-bg-orb-1"></div>
+        <div class="services-bg-orb services-bg-orb-2"></div>
+        <div class="section-header animate-on-scroll">
             <h2>Our Specialized Services</h2>
             <p>Comprehensive dental care solutions tailored to your needs</p>
         </div>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon blue">
-                    <i class="fas fa-teeth"></i>
+        <div class="services-grid-luxury">
+            <div class="service-card-luxury animate-on-scroll delay-1">
+                <div class="card-glow blue"></div>
+                <div class="card-inner">
+                    <div class="service-icon-luxury blue">
+                        <i class="fas fa-teeth"></i>
+                    </div>
+                    <h3>Teeth Cleaning</h3>
+                    <p>Professional deep-cleaning and scaling to maintain pristine oral health.</p>
+                    <a href="services.html" class="book-btn-luxury">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
-                <h3>Teeth Cleaning</h3>
-                <p>Professional deep-cleaning and scaling to maintain pristine oral health.</p>
-                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
-            <div class="service-card">
-                <div class="service-icon orange">
-                    <i class="fas fa-wand-magic-sparkles"></i>
+            <div class="service-card-luxury animate-on-scroll delay-2">
+                <div class="card-glow orange"></div>
+                <div class="card-inner">
+                    <div class="service-icon-luxury orange">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Teeth Whitening</h3>
+                    <p>Achieve a brilliant, radiant smile with our advanced whitening treatments.</p>
+                    <a href="services.html" class="book-btn-luxury">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
-                <h3>Teeth Whitening</h3>
-                <p>Achieve a brilliant, radiant smile with our advanced whitening treatments.</p>
-                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
-            <div class="service-card">
-                <div class="service-icon green">
-                    <i class="fas fa-teeth-open"></i>
+            <div class="service-card-luxury animate-on-scroll delay-3">
+                <div class="card-glow green"></div>
+                <div class="card-inner">
+                    <div class="service-icon-luxury green">
+                        <i class="fas fa-teeth-open"></i>
+                    </div>
+                    <h3>Braces & Aligners</h3>
+                    <p>Modern orthodontic solutions to perfect your smile alignment.</p>
+                    <a href="services.html" class="book-btn-luxury">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
-                <h3>Braces & Aligners</h3>
-                <p>Modern orthodontic solutions to perfect your smile alignment.</p>
-                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
-            <div class="service-card">
-                <div class="service-icon purple">
-                    <i class="fas fa-tooth"></i>
+            <div class="service-card-luxury animate-on-scroll delay-4">
+                <div class="card-glow purple"></div>
+                <div class="card-inner">
+                    <div class="service-icon-luxury purple">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h3>Dental Implants</h3>
+                    <p>Permanent, natural-looking replacements for missing teeth.</p>
+                    <a href="services.html" class="book-btn-luxury">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
-                <h3>Dental Implants</h3>
-                <p>Permanent, natural-looking replacements for missing teeth.</p>
-                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
-            <div class="service-card">
-                <div class="service-icon pink">
-                    <i class="fas fa-heart-pulse"></i>
+            <div class="service-card-luxury animate-on-scroll delay-5">
+                <div class="card-glow pink"></div>
+                <div class="card-inner">
+                    <div class="service-icon-luxury pink">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3>Root Canal</h3>
+                    <p>Gentle and effective treatments to preserve your natural teeth.</p>
+                    <a href="services.html" class="book-btn-luxury">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
-                <h3>Root Canal</h3>
-                <p>Gentle and effective treatments to preserve your natural teeth.</p>
-                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
-            <div class="service-card">
-                <div class="service-icon teal">
-                    <i class="fas fa-child"></i>
+            <div class="service-card-luxury animate-on-scroll delay-6">
+                <div class="card-glow teal"></div>
+                <div class="card-inner">
+                    <div class="service-icon-luxury teal">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Pediatric Care</h3>
+                    <p>Compassionate dental experiences for our youngest patients.</p>
+                    <a href="services.html" class="book-btn-luxury">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
-                <h3>Pediatric Care</h3>
-                <p>Compassionate dental experiences for our youngest patients.</p>
-                <a href="services.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
 
     <!-- Stats Section -->
     <section class="stats-section">
-        <div class="stats-card">
+        <div class="stats-card animate-scale">
             <div class="stat-item">
                 <div class="stat-number">15K+</div>
                 <div class="stat-label">Happy Patients</div>
@@ -223,12 +330,12 @@
 
     <!-- Testimonials Section -->
     <section class="testimonials-section">
-        <div class="section-header">
+        <div class="section-header animate-on-scroll">
             <h2>Patient Experiences</h2>
             <p>What our patients say about us</p>
         </div>
         <div class="testimonials-grid">
-            <div class="testimonial-card">
+            <div class="testimonial-card animate-on-scroll delay-1">
                 <p class="testimonial-text">"The most professional dental experience I've ever had. Dr. Priya's attention to detail is unmatched. My smile has never looked better!"</p>
                 <div class="testimonial-author">
                     <div class="author-avatar">RM</div>
@@ -238,7 +345,7 @@
                     </div>
                 </div>
             </div>
-            <div class="testimonial-card">
+            <div class="testimonial-card animate-on-scroll delay-2">
                 <p class="testimonial-text">"Finally, a dentist my children aren't afraid of! The staff is incredibly warm and patient. Highly recommend for families."</p>
                 <div class="testimonial-author">
                     <div class="author-avatar">AG</div>
@@ -248,7 +355,7 @@
                     </div>
                 </div>
             </div>
-            <div class="testimonial-card">
+            <div class="testimonial-card animate-on-scroll delay-3">
                 <p class="testimonial-text">"Incredible results with my dental implants. The procedure was painless and the results look completely natural. Thank you!"</p>
                 <div class="testimonial-author">
                     <div class="author-avatar">VS</div>
@@ -263,10 +370,10 @@
 
     <!-- CTA Section -->
     <section class="cta-section">
-        <div class="cta-card">
+        <div class="cta-card animate-fade-up">
             <h2>Ready for Your Dream Smile?</h2>
             <p>Book your appointment today and get 20% off on your first visit. Limited time offer!</p>
-            <a href="contact.html" class="btn">
+            <a href="#appointment" class="btn book-appointment-btn">
                 <i class="fas fa-calendar-check"></i>
                 Book Now
             </a>
